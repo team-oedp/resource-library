@@ -929,16 +929,17 @@ body.is-mobile .markdown-rendered {
 }
 
 /* ================================================
-   RESET TEXT SELECTION TO BROWSER DEFAULT
+   VISIBLE TEXT SELECTION — SYSTEM / BROWSER HIGHLIGHT
+   Overrides theme ::selection so Firefox shows a real highlight.
    ================================================ */
 
-/* Remove custom text selection styling to use browser default */
 ::selection {
-  background-color: revert !important;
-  color: revert !important;
+  background-color: Highlight !important;
+  color: HighlightText !important;
 }
 
 ::-moz-selection {
-  background-color: revert !important;
-  color: revert !important;
+  background-color: Highlight !important;
+  color: HighlightText !important;
 }
+
