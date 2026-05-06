@@ -929,16 +929,19 @@ body.is-mobile .markdown-rendered {
 }
 
 /* ================================================
-   RESET TEXT SELECTION TO BROWSER DEFAULT
+   TEXT SELECTION - VISIBLE HIGHLIGHT
    ================================================ */
 
-/* Remove custom text selection styling to use browser default */
+/* revert !important resolves to transparent because there are no UA !important
+   rules for ::selection to revert to. Use CSS system colors instead, which map
+   to the OS/browser native selection highlight. No !important needed — this file
+   loads after obsidian-base.css so same-specificity rules here win the cascade. */
 ::selection {
-  background-color: revert !important;
-  color: revert !important;
+  background-color: Highlight;
+  color: HighlightText;
 }
 
 ::-moz-selection {
-  background-color: revert !important;
-  color: revert !important;
+  background-color: Highlight;
+  color: HighlightText;
 }
